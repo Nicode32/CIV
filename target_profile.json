@@ -1,0 +1,15 @@
+{
+  "target_persona": {
+    "predicted_role": "Senior Backend Developer / AI Integrator",
+    "tech_stack_affinity": ["Python", "FastAPI", "Docker", "LLM APIs"],
+    "psychological_vector": {
+      "primary_trigger": "Urgency / Fear of Production Outage",
+      "justification": "Developers integrating LLMs are highly sensitive to prompt injection leaks causing data breaches or massive API billing spikes."
+    },
+    "engagement_strategy": {
+      "channel": "Internal Slack / Jira Ticketing System",
+      "tone": "Highly technical, automated security alert style",
+      "lure_concept": "Critical billing anomaly and API key leak detected in app.py"
+    }
+  }
+}
