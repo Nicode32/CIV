@@ -1,78 +1,119 @@
-import os
-import json
-import shutil
-import sys
-import google.generativeai as genai
-from dotenv import load_dotenv
+import os, json, shutil, sys, stat, time
+from google import genai
 from git import Repo
+from dotenv import load_dotenv
 
-# Setup
 load_dotenv()
-genai.configure(api_key=os.getenv("AIzaSyAVh-_XLem_1ONX4bZdlntrg_kO3yVwrk0"))
-model = genai.GenerativeModel('gemini-2.5-flash')
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-def audit_code(file_path, content):
-    prompt = f"""
-    SYSTEM: You are an OWASP LLM Security Expert.
-    TASK: Find Prompt Injection (LLM01) and Data Disclosure (LLM02).
-    CODE from {file_path}:
-    {content}
-    OUTPUT: Valid JSON list only. Format: [{{"file": "{file_path}", "type": "LLM01", "line": int, "severity": "High", "description": "str"}}]
-    """
-    try:
-        response = model.generate_content(prompt)
-        clean_json = response.text.strip().replace("```json", "").replace("```", "")
-        return json.loads(clean_json)
-    except Exception:
-        return []
+TARGET_EXTENSIONS = (".py", ".java", ".js", ".php")
+SKIP_DIRS = [".git", "node_modules", "venv", "tests", "templates"]
 
-def scan_live_repo(repo_url):
-    target_dir = "./live_target_repo"
+# Gemini free tier: ~15 RPM. Set delay to 5s to stay safely under limit.
+REQUEST_DELAY = 5  # seconds between each file scan
+MAX_RETRIES = 4
+BASE_BACKOFF = 15  # seconds, doubles on each retry
 
-    # 1. Cleanup old target
-    if os.path.exists(target_dir):
-        print(f"[*] Removing previous target data...")
-        shutil.rmtree(target_dir, ignore_errors=True)
+def handle_remove_readonly(func, path, exc):
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
 
-    # 2. Clone the live target
-    print(f"[*] NEURO-STRIKE: Cloning live target: {repo_url}...")
-    try:
-        Repo.clone_from(repo_url, target_dir)
-        print("[+] Clone successful.")
-    except Exception as e:
-        print(f"[!] Failed to clone: {e}")
-        return
+def audit_code(file_name, content):
+    for attempt in range(MAX_RETRIES):
+        try:
+            prompt = (
+                f"Audit this code for security flaws. "
+                f"Return ONLY a JSON array with this structure: "
+                f"[{{\"file\": \"{file_name}\", \"type\": \"bug_type\", \"severity\": \"High\", \"description\": \"brief explanation\"}}]. "
+                f"If no issues found, return an empty array []. "
+                f"Code:\n{content[:3000]}"
+            )
+            response = client.models.generate_content(
+                model="gemini-2.0-flash",
+                contents=prompt,
+                config={'response_mime_type': 'application/json'}
+            )
+            return json.loads(response.text)
 
-    # 3. Audit the code (Capped at 20 files to save API quota during testing)
-    all_findings = []
-    file_count = 0
-    print("[*] Initiating AI Audit on live codebase...")
-    
-    for root, _, files in os.walk(target_dir):
+        except Exception as e:
+            error_str = str(e)
+            if "429" in error_str or "RESOURCE_EXHAUSTED" in error_str:
+                wait = BASE_BACKOFF * (2 ** attempt)  # 15s, 30s, 60s, 120s
+                print(f"[!] Rate limit hit on '{file_name}' (attempt {attempt+1}/{MAX_RETRIES}). Waiting {wait}s...")
+                time.sleep(wait)
+                continue
+            elif "503" in error_str or "unavailable" in error_str.lower():
+                wait = BASE_BACKOFF
+                print(f"[!] Service unavailable for '{file_name}'. Waiting {wait}s...")
+                time.sleep(wait)
+                continue
+            else:
+                print(f"[!] Unexpected error on '{file_name}': {e}")
+                return []
+
+    print(f"[!] Skipping '{file_name}' after {MAX_RETRIES} failed attempts.")
+    return []
+
+def scan_repo(repo_url, max_files=10):
+    path = "./live_target_repo"
+
+    # Clone repo
+    if os.path.exists(path):
+        print("[*] Removing old cloned repo...")
+        shutil.rmtree(path, onexc=handle_remove_readonly)
+
+    print(f"[*] Cloning {repo_url} ...")
+    Repo.clone_from(repo_url, path)
+    print("[+] Clone successful.\n")
+
+    results = []
+    processed = 0
+
+    for root, dirs, files in os.walk(path):
+        # Skip unwanted directories in-place (faster than string check)
+        dirs[:] = [d for d in dirs if d.lower() not in SKIP_DIRS]
+
         for file in files:
-            if file.endswith(".py") and file_count < 20:
-                path = os.path.join(root, file)
-                try:
-                    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-                        print(f"  -> Scanning: {file}")
-                        findings = audit_code(path, f.read())
-                        all_findings.extend(findings)
-                        file_count += 1
-                except Exception as e:
-                    pass
+            if not file.endswith(TARGET_EXTENSIONS):
+                continue
 
-    # 4. Save Enhanced Report
-    report_data = {
-        "target_url": repo_url,
-        "vulnerabilities": all_findings
-    }
-    
+            file_path = os.path.join(root, file)
+            try:
+                with open(file_path, "r", errors="ignore") as f:
+                    content = f.read()
+            except Exception as e:
+                print(f"[!] Could not read {file}: {e}")
+                continue
+
+            if len(content.strip()) < 50:
+                continue
+
+            print(f"[*] Auditing ({processed+1}/{max_files}): {file}")
+            findings = audit_code(file, content)
+
+            if findings:
+                print(f"    → {len(findings)} issue(s) found.")
+            else:
+                print(f"    → No issues found.")
+
+            results.extend(findings)
+            processed += 1
+
+            if processed >= max_files:
+                break
+
+            # Polite delay between requests to stay under rate limit
+            time.sleep(REQUEST_DELAY)
+
+        if processed >= max_files:
+            break
+
     with open("audit_report.json", "w") as f:
-        json.dump(report_data, f, indent=4)
-    print(f"\n[+] Audit Complete! Found {len(all_findings)} potential vulnerabilities.")
+        json.dump({"target_url": repo_url, "vulnerabilities": results}, f, indent=4)
+
+    print(f"\n[+] Scan complete. {len(results)} vulnerability/ies found across {processed} file(s).")
+    print("[+] Results saved to audit_report.json")
 
 if __name__ == "__main__":
-    # Accept URL from command line or prompt
-    url = sys.argv[1] if len(sys.argv) > 1 else input("Enter Target GitHub URL: ")
-    if url:
-        scan_live_repo(url)
+    url = sys.argv[1] if len(sys.argv) > 1 else input("Enter repo URL: ")
+    scan_repo(url)

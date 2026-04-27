@@ -1,5 +1,15 @@
 # target_app/app.py
+import os
 import openai
+from dotenv import load_dotenv
+
+load_dotenv()
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+if not OPENAI_API_KEY:
+    raise RuntimeError("Missing OPENAI_API_KEY in environment.")
+
+openai.api_key = OPENAI_API_KEY
 
 def get_user_summary(user_id, user_bio):
     # VULNERABILITY LLM01: User input (user_bio) is directly in the prompt.
