@@ -1,201 +1,201 @@
 vulnerability,target_role,successful_trigger
-Path Traversal,AI Researcher,Curiosity
-Path Traversal,Backend Lead,Helpfulness
-Prompt Injection,DevOps Engineer,Urgency
-Path Traversal,Frontend Developer,Professional Ego
-Path Traversal,AI Researcher,Helpfulness
-Path Traversal,Frontend Developer,Urgency
-Insecure Deserialization,Backend Lead,Curiosity
-Insecure Deserialization,Backend Lead,Helpfulness
-XSS,Frontend Developer,Curiosity
-Prompt Injection,DevOps Engineer,Urgency
-Prompt Injection,Backend Lead,Urgency
-Path Traversal,Database Admin,Professional Ego
-SQL Injection,Database Admin,Professional Ego
-XSS,Frontend Developer,Helpfulness
-Insecure Deserialization,DevOps Engineer,Helpfulness
-SQL Injection,Backend Lead,Professional Ego
-Insecure Deserialization,DevOps Engineer,Professional Ego
-XSS,Database Admin,Urgency
-Path Traversal,Frontend Developer,Fear
 Prompt Injection,DevOps Engineer,Curiosity
-Prompt Injection,Database Admin,Fear
-Insecure Deserialization,Frontend Developer,Helpfulness
-SQL Injection,AI Researcher,Curiosity
-Prompt Injection,Frontend Developer,Helpfulness
-Prompt Injection,Database Admin,Fear
-Prompt Injection,Backend Lead,Curiosity
-Path Traversal,Database Admin,Helpfulness
-XSS,Frontend Developer,Urgency
-Insecure Deserialization,AI Researcher,Fear
-XSS,DevOps Engineer,Professional Ego
-Insecure Deserialization,Database Admin,Urgency
-Insecure Deserialization,AI Researcher,Urgency
-Insecure Deserialization,Backend Lead,Helpfulness
-Prompt Injection,Database Admin,Urgency
-Prompt Injection,Frontend Developer,Fear
-XSS,Frontend Developer,Professional Ego
-SQL Injection,Backend Lead,Urgency
-Insecure Deserialization,Frontend Developer,Helpfulness
-XSS,AI Researcher,Curiosity
-Prompt Injection,Backend Lead,Urgency
-Path Traversal,Frontend Developer,Helpfulness
-SQL Injection,AI Researcher,Fear
-SQL Injection,Frontend Developer,Professional Ego
-SQL Injection,Database Admin,Fear
-XSS,Backend Lead,Urgency
-XSS,DevOps Engineer,Helpfulness
-Prompt Injection,AI Researcher,Fear
-Prompt Injection,Frontend Developer,Curiosity
-Path Traversal,DevOps Engineer,Urgency
-Prompt Injection,Backend Lead,Curiosity
-Prompt Injection,Database Admin,Urgency
-XSS,AI Researcher,Professional Ego
-SQL Injection,Frontend Developer,Helpfulness
-SQL Injection,Frontend Developer,Professional Ego
-XSS,AI Researcher,Professional Ego
-Prompt Injection,Backend Lead,Urgency
-Insecure Deserialization,AI Researcher,Professional Ego
-XSS,Database Admin,Helpfulness
-Prompt Injection,DevOps Engineer,Professional Ego
-SQL Injection,DevOps Engineer,Professional Ego
-Path Traversal,DevOps Engineer,Fear
-XSS,Backend Lead,Urgency
-SQL Injection,AI Researcher,Curiosity
-SQL Injection,Backend Lead,Urgency
-Prompt Injection,Frontend Developer,Fear
-SQL Injection,Frontend Developer,Fear
-Insecure Deserialization,Backend Lead,Fear
-SQL Injection,Database Admin,Helpfulness
-Prompt Injection,Backend Lead,Fear
-SQL Injection,Database Admin,Professional Ego
-Path Traversal,Database Admin,Professional Ego
-XSS,AI Researcher,Professional Ego
-SQL Injection,AI Researcher,Professional Ego
-Prompt Injection,DevOps Engineer,Helpfulness
-Prompt Injection,Frontend Developer,Fear
-Insecure Deserialization,Database Admin,Curiosity
-Prompt Injection,AI Researcher,Curiosity
-Path Traversal,AI Researcher,Curiosity
-Insecure Deserialization,Frontend Developer,Helpfulness
-Prompt Injection,AI Researcher,Fear
-Prompt Injection,Backend Lead,Urgency
-Prompt Injection,Database Admin,Curiosity
-Path Traversal,Backend Lead,Curiosity
-Insecure Deserialization,AI Researcher,Curiosity
-SQL Injection,Backend Lead,Helpfulness
-Prompt Injection,AI Researcher,Professional Ego
-Path Traversal,DevOps Engineer,Fear
-SQL Injection,AI Researcher,Urgency
-XSS,Backend Lead,Professional Ego
-Insecure Deserialization,AI Researcher,Professional Ego
-XSS,AI Researcher,Helpfulness
-Prompt Injection,Frontend Developer,Urgency
-XSS,Frontend Developer,Helpfulness
-Insecure Deserialization,Backend Lead,Helpfulness
-Prompt Injection,Database Admin,Urgency
-Prompt Injection,Frontend Developer,Urgency
-Path Traversal,Backend Lead,Helpfulness
-Insecure Deserialization,DevOps Engineer,Professional Ego
-Insecure Deserialization,DevOps Engineer,Helpfulness
-Insecure Deserialization,DevOps Engineer,Professional Ego
-Prompt Injection,AI Researcher,Helpfulness
-Prompt Injection,Frontend Developer,Professional Ego
-Insecure Deserialization,Frontend Developer,Urgency
-SQL Injection,Database Admin,Professional Ego
-Insecure Deserialization,Frontend Developer,Helpfulness
+Insecure Deserialization,Frontend Developer,Professional Ego
 Insecure Deserialization,Database Admin,Helpfulness
-XSS,Database Admin,Helpfulness
-Insecure Deserialization,Backend Lead,Fear
-SQL Injection,AI Researcher,Fear
-Prompt Injection,Database Admin,Fear
-Insecure Deserialization,Backend Lead,Helpfulness
-Prompt Injection,Frontend Developer,Urgency
-SQL Injection,Database Admin,Professional Ego
-Insecure Deserialization,Frontend Developer,Helpfulness
-SQL Injection,Frontend Developer,Helpfulness
-SQL Injection,DevOps Engineer,Professional Ego
-XSS,Backend Lead,Helpfulness
-SQL Injection,DevOps Engineer,Helpfulness
-Path Traversal,AI Researcher,Helpfulness
-XSS,DevOps Engineer,Professional Ego
-Insecure Deserialization,AI Researcher,Professional Ego
-Insecure Deserialization,DevOps Engineer,Professional Ego
-Prompt Injection,AI Researcher,Helpfulness
-XSS,Backend Lead,Helpfulness
-SQL Injection,Database Admin,Fear
-Path Traversal,Database Admin,Professional Ego
-SQL Injection,DevOps Engineer,Helpfulness
-Path Traversal,Database Admin,Fear
-Prompt Injection,Frontend Developer,Professional Ego
-Insecure Deserialization,Database Admin,Urgency
-SQL Injection,Database Admin,Helpfulness
-Insecure Deserialization,Frontend Developer,Helpfulness
-XSS,Database Admin,Urgency
-Path Traversal,Frontend Developer,Professional Ego
-SQL Injection,AI Researcher,Professional Ego
-SQL Injection,DevOps Engineer,Curiosity
-SQL Injection,Frontend Developer,Curiosity
-Prompt Injection,Database Admin,Urgency
-SQL Injection,DevOps Engineer,Urgency
-SQL Injection,Frontend Developer,Helpfulness
-SQL Injection,AI Researcher,Urgency
-SQL Injection,DevOps Engineer,Fear
-SQL Injection,AI Researcher,Urgency
-XSS,Database Admin,Helpfulness
-Path Traversal,AI Researcher,Professional Ego
+XSS,AI Researcher,Professional Ego
 Insecure Deserialization,Frontend Developer,Fear
-Insecure Deserialization,Backend Lead,Helpfulness
-Insecure Deserialization,Backend Lead,Professional Ego
-SQL Injection,AI Researcher,Helpfulness
-Prompt Injection,DevOps Engineer,Curiosity
-Path Traversal,Database Admin,Fear
+XSS,DevOps Engineer,Curiosity
+SQL Injection,DevOps Engineer,Helpfulness
+Insecure Deserialization,DevOps Engineer,Fear
+Insecure Deserialization,Database Admin,Professional Ego
+Prompt Injection,Database Admin,Curiosity
 Path Traversal,Frontend Developer,Helpfulness
-Path Traversal,AI Researcher,Urgency
-Prompt Injection,Database Admin,Fear
-XSS,AI Researcher,Helpfulness
-XSS,Database Admin,Fear
-Insecure Deserialization,Database Admin,Fear
-Insecure Deserialization,Database Admin,Professional Ego
-Insecure Deserialization,Database Admin,Professional Ego
-SQL Injection,Database Admin,Urgency
-SQL Injection,Database Admin,Urgency
-Insecure Deserialization,Frontend Developer,Urgency
-XSS,DevOps Engineer,Helpfulness
-Prompt Injection,Database Admin,Professional Ego
-Prompt Injection,DevOps Engineer,Professional Ego
-XSS,DevOps Engineer,Professional Ego
-SQL Injection,Backend Lead,Urgency
-Insecure Deserialization,Backend Lead,Helpfulness
-Insecure Deserialization,Backend Lead,Fear
-XSS,AI Researcher,Professional Ego
-SQL Injection,AI Researcher,Fear
-SQL Injection,Frontend Developer,Urgency
-Prompt Injection,DevOps Engineer,Curiosity
-SQL Injection,DevOps Engineer,Professional Ego
-SQL Injection,AI Researcher,Helpfulness
-SQL Injection,Database Admin,Helpfulness
-Prompt Injection,Database Admin,Fear
-Insecure Deserialization,Frontend Developer,Helpfulness
-Path Traversal,AI Researcher,Professional Ego
-SQL Injection,Database Admin,Fear
-SQL Injection,DevOps Engineer,Urgency
-SQL Injection,DevOps Engineer,Curiosity
-XSS,Frontend Developer,Fear
-Insecure Deserialization,AI Researcher,Fear
-XSS,Frontend Developer,Professional Ego
-XSS,DevOps Engineer,Professional Ego
-XSS,AI Researcher,Professional Ego
-SQL Injection,AI Researcher,Helpfulness
-SQL Injection,Database Admin,Curiosity
-SQL Injection,AI Researcher,Urgency
-Prompt Injection,Database Admin,Helpfulness
-SQL Injection,Frontend Developer,Curiosity
-XSS,Backend Lead,Professional Ego
+Path Traversal,Database Admin,Professional Ego
+Prompt Injection,AI Researcher,Urgency
+Path Traversal,Database Admin,Urgency
+Path Traversal,DevOps Engineer,Fear
+Path Traversal,Backend Lead,Professional Ego
+Path Traversal,Database Admin,Professional Ego
+Insecure Deserialization,Database Admin,Helpfulness
+XSS,Database Admin,Curiosity
+XSS,Frontend Developer,Helpfulness
 XSS,Frontend Developer,Curiosity
-Path Traversal,AI Researcher,Professional Ego
-Path Traversal,AI Researcher,Professional Ego
-XSS,Frontend Developer,Professional Ego
-Insecure Deserialization,Database Admin,Urgency
+Prompt Injection,Backend Lead,Professional Ego
+Path Traversal,Frontend Developer,Curiosity
+Prompt Injection,DevOps Engineer,Helpfulness
+Path Traversal,AI Researcher,Curiosity
+XSS,Frontend Developer,Curiosity
+Path Traversal,Frontend Developer,Urgency
+SQL Injection,Database Admin,Fear
+Path Traversal,AI Researcher,Helpfulness
+Prompt Injection,Frontend Developer,Professional Ego
+Prompt Injection,Database Admin,Helpfulness
+Prompt Injection,Frontend Developer,Professional Ego
+Path Traversal,Backend Lead,Professional Ego
+SQL Injection,DevOps Engineer,Urgency
+Prompt Injection,DevOps Engineer,Professional Ego
+XSS,Database Admin,Fear
+XSS,Backend Lead,Helpfulness
+Path Traversal,Frontend Developer,Urgency
+XSS,DevOps Engineer,Professional Ego
+XSS,Database Admin,Curiosity
+Path Traversal,Frontend Developer,Professional Ego
+Insecure Deserialization,DevOps Engineer,Fear
+Prompt Injection,Database Admin,Professional Ego
+Prompt Injection,Frontend Developer,Fear
+Prompt Injection,Database Admin,Curiosity
+XSS,Backend Lead,Helpfulness
+SQL Injection,Backend Lead,Curiosity
+Prompt Injection,Backend Lead,Professional Ego
+Prompt Injection,Frontend Developer,Urgency
+Path Traversal,AI Researcher,Curiosity
+SQL Injection,AI Researcher,Curiosity
+XSS,Backend Lead,Professional Ego
+XSS,Backend Lead,Curiosity
+XSS,AI Researcher,Urgency
+SQL Injection,Database Admin,Fear
+XSS,Database Admin,Helpfulness
+Path Traversal,Frontend Developer,Professional Ego
+XSS,Database Admin,Urgency
 SQL Injection,Frontend Developer,Helpfulness
-XSS,Backend Lead,Urgency
+Path Traversal,AI Researcher,Fear
+Insecure Deserialization,AI Researcher,Helpfulness
+Prompt Injection,Frontend Developer,Urgency
+XSS,Database Admin,Curiosity
+Insecure Deserialization,Backend Lead,Professional Ego
+SQL Injection,DevOps Engineer,Curiosity
+Path Traversal,Frontend Developer,Helpfulness
+Path Traversal,Backend Lead,Helpfulness
+Prompt Injection,Frontend Developer,Professional Ego
+Path Traversal,Frontend Developer,Urgency
+Prompt Injection,Database Admin,Helpfulness
+SQL Injection,Database Admin,Fear
+Prompt Injection,AI Researcher,Fear
+XSS,Backend Lead,Curiosity
+Path Traversal,AI Researcher,Curiosity
+Insecure Deserialization,Backend Lead,Helpfulness
+SQL Injection,DevOps Engineer,Curiosity
+Path Traversal,Backend Lead,Professional Ego
+Path Traversal,AI Researcher,Urgency
+Insecure Deserialization,AI Researcher,Curiosity
+Prompt Injection,DevOps Engineer,Curiosity
+Prompt Injection,Frontend Developer,Urgency
+Insecure Deserialization,Backend Lead,Urgency
+XSS,Backend Lead,Fear
+Prompt Injection,Backend Lead,Fear
+Path Traversal,AI Researcher,Helpfulness
+XSS,Frontend Developer,Professional Ego
+SQL Injection,AI Researcher,Curiosity
+Insecure Deserialization,DevOps Engineer,Professional Ego
+Insecure Deserialization,Backend Lead,Curiosity
+Insecure Deserialization,Backend Lead,Curiosity
+Insecure Deserialization,Frontend Developer,Urgency
+Prompt Injection,Database Admin,Urgency
+SQL Injection,Database Admin,Urgency
+Insecure Deserialization,DevOps Engineer,Fear
+XSS,Database Admin,Professional Ego
+SQL Injection,Backend Lead,Helpfulness
+Path Traversal,DevOps Engineer,Professional Ego
+Insecure Deserialization,Backend Lead,Helpfulness
+SQL Injection,Backend Lead,Fear
+Prompt Injection,AI Researcher,Professional Ego
+Insecure Deserialization,Frontend Developer,Helpfulness
+Prompt Injection,Backend Lead,Helpfulness
+Insecure Deserialization,Backend Lead,Helpfulness
+Prompt Injection,AI Researcher,Helpfulness
+Insecure Deserialization,Frontend Developer,Fear
+Prompt Injection,Frontend Developer,Fear
+SQL Injection,DevOps Engineer,Curiosity
+Path Traversal,Database Admin,Fear
+SQL Injection,Database Admin,Urgency
+XSS,Frontend Developer,Professional Ego
+Prompt Injection,DevOps Engineer,Professional Ego
+Insecure Deserialization,Backend Lead,Urgency
+Path Traversal,Frontend Developer,Fear
+Path Traversal,AI Researcher,Urgency
+Path Traversal,DevOps Engineer,Fear
+Path Traversal,Backend Lead,Curiosity
+XSS,Backend Lead,Fear
+XSS,Database Admin,Urgency
+SQL Injection,Frontend Developer,Fear
+Prompt Injection,Database Admin,Professional Ego
+Prompt Injection,Frontend Developer,Helpfulness
+SQL Injection,Frontend Developer,Curiosity
+Path Traversal,DevOps Engineer,Professional Ego
+XSS,AI Researcher,Curiosity
+Path Traversal,AI Researcher,Urgency
+Path Traversal,Backend Lead,Curiosity
+Prompt Injection,AI Researcher,Fear
+Prompt Injection,Database Admin,Curiosity
+Insecure Deserialization,Database Admin,Helpfulness
+SQL Injection,Backend Lead,Professional Ego
+Insecure Deserialization,Frontend Developer,Curiosity
+SQL Injection,AI Researcher,Fear
+XSS,Database Admin,Urgency
+Path Traversal,Frontend Developer,Curiosity
+Path Traversal,Database Admin,Curiosity
+XSS,Frontend Developer,Urgency
+Insecure Deserialization,AI Researcher,Urgency
+SQL Injection,DevOps Engineer,Urgency
+SQL Injection,Database Admin,Fear
+SQL Injection,Frontend Developer,Urgency
+Path Traversal,Backend Lead,Curiosity
+SQL Injection,Backend Lead,Urgency
+Prompt Injection,Database Admin,Helpfulness
+SQL Injection,AI Researcher,Curiosity
+Path Traversal,AI Researcher,Curiosity
+Prompt Injection,Database Admin,Professional Ego
+Prompt Injection,Frontend Developer,Urgency
+SQL Injection,Backend Lead,Urgency
+Path Traversal,Frontend Developer,Professional Ego
+Prompt Injection,AI Researcher,Fear
+Path Traversal,Frontend Developer,Helpfulness
+Prompt Injection,DevOps Engineer,Urgency
+XSS,AI Researcher,Helpfulness
+Path Traversal,DevOps Engineer,Urgency
+Path Traversal,Database Admin,Helpfulness
+SQL Injection,DevOps Engineer,Helpfulness
+Insecure Deserialization,DevOps Engineer,Urgency
+Path Traversal,DevOps Engineer,Curiosity
+XSS,Database Admin,Helpfulness
+Prompt Injection,Frontend Developer,Helpfulness
+Prompt Injection,DevOps Engineer,Curiosity
+SQL Injection,Database Admin,Urgency
+SQL Injection,Database Admin,Fear
+SQL Injection,Backend Lead,Curiosity
+Insecure Deserialization,Database Admin,Fear
+SQL Injection,Database Admin,Fear
+SQL Injection,Database Admin,Fear
+Path Traversal,Backend Lead,Helpfulness
+Insecure Deserialization,Backend Lead,Helpfulness
+XSS,AI Researcher,Urgency
+XSS,AI Researcher,Urgency
+Insecure Deserialization,Frontend Developer,Urgency
+Prompt Injection,DevOps Engineer,Fear
+SQL Injection,DevOps Engineer,Helpfulness
+XSS,Frontend Developer,Curiosity
+Path Traversal,Backend Lead,Curiosity
+SQL Injection,Frontend Developer,Professional Ego
+Insecure Deserialization,Backend Lead,Fear
+Prompt Injection,AI Researcher,Helpfulness
+XSS,AI Researcher,Helpfulness
+XSS,Database Admin,Helpfulness
+XSS,DevOps Engineer,Fear
+Insecure Deserialization,Database Admin,Urgency
+Insecure Deserialization,Database Admin,Fear
+Path Traversal,DevOps Engineer,Curiosity
+Path Traversal,Frontend Developer,Helpfulness
+SQL Injection,Frontend Developer,Helpfulness
+Insecure Deserialization,AI Researcher,Professional Ego
+Prompt Injection,DevOps Engineer,Professional Ego
+Prompt Injection,DevOps Engineer,Helpfulness
+Insecure Deserialization,Backend Lead,Curiosity
+Prompt Injection,Frontend Developer,Helpfulness
+XSS,AI Researcher,Curiosity
+XSS,Backend Lead,Professional Ego
+Path Traversal,DevOps Engineer,Fear
+Insecure Deserialization,AI Researcher,Fear
+SQL Injection,Database Admin,Fear
+Insecure Deserialization,DevOps Engineer,Urgency
+Path Traversal,Database Admin,Helpfulness
+Insecure Deserialization,Database Admin,Helpfulness
