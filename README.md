@@ -1,35 +1,28 @@
-#  Cognitive Infiltration Vector (CIV)
+Project OverviewCognitive Infiltration Vector (CIV) is a hybrid cybersecurity framework developed to bridge the gap between technical vulnerability discovery and human-centric exploitation. While traditional scanners focus solely on code flaws, CIV uses Generative AI and Ensemble Machine Learning to predict how a human target can be manipulated to exploit those flaws.The project name reflects its core mission:Cognitive: Targeting the human decision-making process via psychological triggers.Infiltration: Achieving unauthorized access by exploiting the "weakest link"—human trust.Vector: The AI-generated pathway (Phishing Lure) used to deliver the attack.🛠️ Technical ArchitectureThe system operates through a modular four-layer pipeline:
 
-**Agentic AI Framework for Blended Technical & Social Engineering Attack Simulation**
+1. The Auditor (scanner.py)Performs Semantic Code Auditing using the Gemini-2.0-Flash model. It identifies logical vulnerabilities (IDOR, SSRF, SQLi) by understanding code context rather than just pattern matching.
 
-##  Overview
-The **Cognitive Infiltration Vector (CIV)** is a cutting-edge Red Teaming proof-of-concept. It demonstrates how advanced threat actors use Generative AI (Gemini 2.5 Flash) to bridge the gap between technical code vulnerabilities and human psychological weaknesses.
+2. The Profiler (profiler.py)The "Strategist" layer. It utilizes a Random Forest Classifier to map vulnerabilities to organizational roles (e.g., Database Admin) and predicts the most effective psychological trigger (e.g., Urgency, Fear).
 
-Instead of stopping at static code analysis, CIV automates the entire attack kill-chain. It dynamically clones live GitHub repositories, identifies OWASP LLM vulnerabilities, profiles the target maintainers using Open Source Intelligence (OSINT) logic, and synthesizes hyper-targeted, context-aware "ClickFix" phishing payloads.
+3. The Neuro-Striker (striker.py)The weaponization engine. It generates high-efficacy attack lures using Natural Language Processing (NLP). It calculates an Efficacy Score using TextBlob to measure the persuasiveness of the message.
 
-##  The CIV Pipeline 
+4. The Strategic Reporter (reporter.py)Aggregates technical findings, ML predictions, and generated payloads into a professional Markdown security advisory (FINAL_ADVISORY.md).
 
-1. ** Live Auditor:** Dynamically clones public Git repositories and utilizes LLM-based SAST to detect logical flaws like Prompt Injection (LLM01).
-2. ** Contextual Profiler:** Analyzes the technical context to predict the target's corporate role and psychological triggers (e.g., Fear of downtime, urgency).
-3. ** Weaponization Engine:** Merges the technical bug and psychological profile to generate a weaponized internal communication (Slack/Jira lure) designed to trick the target into executing a malicious patch.
-4. ** Command Center:** A live, interactive Streamlit dashboard to orchestrate the entire pipeline visually.
+🚀 Tech StackComponentTechnologyLanguagePython 3.13Generative AIGoogle Gemini-2.0-FlashMachine LearningScikit-learn (Random Forest), NumPy, PandasNLP AnalysisTextBlob (Subjectivity & Polarity Scoring)UI/DashboardStreamlitAutomationGitPython, Subprocess, Dotenv📈
 
-##  Installation & Usage
+ Machine Learning LogicThe Profiler uses an ensemble of Decision Trees to ensure robust behavioral predictions. The final trigger is selected via a majority voting mechanism:$$RF(x) = \text{arg max}_{y} \sum_{i=1}^{N} I(T_i(x) = y)$$$N$: Number of trees in the forest.$T_i(x)$: Prediction of an individual tree.$y$: The predicted psychological trigger.📂 Project Structuredashboard.py:
+ 
+  The main Streamlit interface.model_trainer.py: Script to train and serialize the ML model.civ_ml_model.pkl: The pre-trained "Pickle" binary of the Random Forest model.threat_data.csv: Synthetic dataset of historical attack patterns..env: Secure storage for Gemini API keys.live_target_repo/: Temporary directory for cloned GitHub repositories.⚙️ Installation & SetupClone the Repository:Bashgit clone <your-repo-url>
+cd COGNITIVE-INFILTRATION-VECTOR
+Install Dependencies:Bashpip install -r requirements.txt
 
-```bash
-# 1. Clone the repository
-git clone [https://github.com/yourusername/cognitive-infiltration-vector.git](https://github.com/yourusername/cognitive-infiltration-vector.git)
-cd cognitive-infiltration-vector
-
-# 2. Set up the virtual environment
-python -m venv venv
-source venv/bin/activate  # Windows: .\venv\Scripts\activate
-
-# 3. Install dependencies
-pip install GitPython requests google-generativeai python-dotenv rich streamlit
-
-# 4. Set your API Key in a .env file
-# Create a file named .env and add: GEMINI_API_KEY=your_actual_key_here
-
-# 5. Launch the Command Center
-streamlit run dashboard.py
+3.  **Configure API Keys:**
+    Create a `.env` file and add your Gemini API Key:
+    ```text
+    GOOGLE_API_KEY=your_actual_key_here
+    ```
+4.  **Run the Dashboard:**
+    ```bash
+    streamlit run dashboard.py
+    
+⚠️ Ethical DisclaimerThis tool is developed for educational and authorized Red Teaming purposes only. Unauthorized use of this framework against systems without explicit permission is illegal and unethical. The goal of CIV is to help organizations strengthen their defenses by understanding the intersection of technical and human vulnerabilities.
